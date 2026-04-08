@@ -3,18 +3,21 @@ import Login from "./pages/Login";
 import Products from "./pages/Products";
 import ProtectedRoute from "./components/ProtectedRoute";
 
-
 function App() {
   return (
     <BrowserRouter>
-      <Route
-  path="/products"
-  element={
-    <ProtectedRoute>
-      <Products />
-    </ProtectedRoute>
-  }
-/>
+      <Routes>
+        <Route path="/" element={<Login />} />
+
+        <Route
+          path="/products"
+          element={
+            <ProtectedRoute>
+              <Products />
+            </ProtectedRoute>
+          }
+        />
+      </Routes>
     </BrowserRouter>
   );
 }

@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
+using backend.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -40,6 +41,8 @@ builder.Services.AddAuthentication("Bearer")
 });
 
 var app = builder.Build();
+
+Console.WriteLine("JWT KEY = " + builder.Configuration["Jwt:Key"]);
 
 // Middleware
 app.UseSwagger();
